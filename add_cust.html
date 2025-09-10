@@ -1,0 +1,38 @@
+{%extends "layout.html"%}
+{% block title %}
+Register Page
+{% endblock %}
+{% block content%}
+<div class="center">
+    <form action="/save_details" method="post">
+
+        <label for="CustomerName">Customer Name</label>
+        <input type="text" id="CustomerName" name="CustomerName" required autocomplete="name"><br>
+
+        <label for="CustomerAddress">Address</label>
+        <input type="text" id="CustomerAddress" name="CustomerAddress" required autocomplete="Address"><br>
+
+        <label for="SectorNo">Sector No.</label>
+        <input type="text" id="SectorNo" name="SectorNo" required autocomplete="sector No"><br>
+
+        <label for="NoOfConnections">No Of Connections</label>
+         
+            <input type="text" id="NoOfConnections" name="NoOfConnections" autocomplete="NoOfConnections"/>
+        <br>
+
+        <label for="OfficerId">Officer ID</label>
+        <input type="text" id="OfficerId" name="OfficerId" required autocomplete="address-level2"><br>
+
+        <label for="ReserviorId">Reservior Id</label>
+        <input type="text" name="ReserviorId" required autocomplete="ReserviorId"><br>
+
+        <label for="AreaName">Area Name</label>
+        <input type="text" name="AreaName" required autocomplete="AreaName"><br>
+
+        <label for="WaterSupplyDate">Water Supply Date</label>
+        <input type="date" name="WaterSupplyDate" required autocomplete="WaterSupplyDate"><br>
+
+        <input type="submit" value="Submit">
+    </form>
+</div>
+{% endblock %}

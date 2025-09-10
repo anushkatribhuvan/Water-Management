@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+{% block title %}
+Edit Customer
+{% endblock %}
+{% block content %}
+<h2>Edit Customer Record</h2>
+{% if row %}
+<form action="/editedrecord" method="POST">
+    
+    <input type="hidden" name="id" value="{{ row['id'] }}"> <!-- Corrected field name -->
+    <label for="CustomerName">Customer Name</label>
+    <input type="text" id="CustomerName" name="CustomerName" value="{{ row['name'] }}" required autocomplete="name"><br>
+
+    <label for="CustomerAddress">Address</label>
+    <input type="text" id="CustomerAddress" name="CustomerAddress" value="{{ row['CustomerAddress'] }}" required
+        autocomplete="text"><br>
+
+    <label for="SectorNo">SectorNo</label>
+    <input type="text" id="SectorNo" name="SectorNo" value="{{ row['SectorNo'] }}" required
+        autocomplete="text"><br>
+
+    <label for="NoOfConnections">No Of Connections</label>
+      <input type="text" id="NoOfConnections" name="NoOfConnections"  autocomplete="NoOfConnections"/>
+    <br>
+
+    <label for="OfficerId">Officer Id</label>
+    <input type="text" id="OfficerId" name="OfficerId" value="{{ row['OfficerId'] }}" required
+        autocomplete="text"><br>
+
+    <label for="ReserviorId">Reservior Id</label>
+    <input type="text" id="ReserviorId" name="ReserviorId" value="{{ row['ReserviorId'] }}" required
+        autocomplete="text"><br>
+    
+        <label for="AreaName">Area Name</label>
+        <input type="text" id="AreaName" name="AreaName" value="{{ row['area_name'] }}" required autocomplete="text"><br>
+    
+        <label for="WaterSupplyDate">Water Supply Date</label>
+        <input type="text" id="WaterSupplyDate" name="WaterSupplyDate" value="{{ row['water_supply_date'] }}" required autocomplete="text"><br>
+    
+
+    <input type="submit" value="Submit">
+</form>
+{% else %}
+<p>No customer records found.</p>
+{% endif %}
+{% endblock %}

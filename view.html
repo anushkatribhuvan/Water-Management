@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+{% block title %}
+View Customers
+{% endblock %}
+{% block content %}
+<div class="center">
+    <h2>Customer List</h2>
+    <table border="1">
+        <tr>
+            <th>Customer ID</th>
+            <th>Name</th>
+            <th>Address</th>
+            <th>Sector No.</th>
+            <th>No of Connections</th>
+            <th>Officer ID</th>
+            <th>Reservoir ID</th>
+            <th>Area Name</th>
+            <th>Water Supply Date</th>
+        </tr>
+        {% for row in rows %}
+        <tr>
+            <td>{{ row["id"] }}</td>
+            <td>{{ row["name"] }}</td>
+            <td>{{ row["Address"] }}</td>
+            <td>{{ row["SectorNo"] }}</td>
+            <td>{{ row["NoOfConnections"] }}</td>
+            <td>{{ row["OfficerId"] }}</td>
+            <td>{{ row["ReserviorId"] }}</td>
+            <td>{{ row["area_name"] | default("N/A") }}</td> <!-- Handle NULL -->
+            <td>{{ row["water_supply_date"] | default("N/A") }}</td> <!-- Handle NULL -->
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}
